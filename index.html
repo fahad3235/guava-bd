@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guava Guide Bangladesh - Peyara Guide</title>
+<meta name="description" content="A fully offline guide to the guava (peyara) in Bangladesh: varieties, ripeness checker, kitchen calculator, recipes, quiz and price notebook.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div>
+      <h1 id="app-title">Guava Guide Bangladesh</h1>
+      <p class="tag" id="tagline"></p>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <span id="lang-label">Language</span>
+      <button id="lang-en" class="lang-btn" type="button">English</button>
+      <button id="lang-bn" class="lang-btn" type="button">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+    </div>
+  </div>
+  <nav class="wrap nav" id="main-nav" aria-label="Sections"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero card" id="hero">
+    <p class="hero-badge" id="hero-badge"></p>
+    <div id="stats" class="stats"></div>
+    <p class="muted small" id="stats-note"></p>
+  </section>
+
+  <section class="card" id="guide">
+    <h2 id="guide-title"></h2>
+    <p class="muted" id="guide-sub"></p>
+    <h3 id="what-title"></h3>
+    <div id="guide-what"></div>
+    <h3 id="facts-title"></h3>
+    <p class="muted" id="facts-sub"></p>
+    <div class="fact-grid" id="fact-grid"></div>
+    <h3 id="regions-title"></h3>
+    <div class="chips" id="regions"></div>
+    <p class="muted small" id="regions-note"></p>
+    <h3 id="planting-title"></h3>
+    <div id="planting"></div>
+    <h3 id="production-title"></h3>
+    <p class="muted" id="production-sub"></p>
+    <div class="table-wrap"><table id="production-table">
+      <thead><tr><th id="th-figure"></th><th id="th-value"></th><th id="th-source"></th></tr></thead>
+      <tbody id="production-body"></tbody>
+    </table></div>
+    <p class="muted small" id="production-note"></p>
+    <h3 id="nutrition-title"></h3>
+    <p class="muted small" id="nutrition-note"></p>
+    <div class="table-wrap"><table id="nutrition-table">
+      <thead><tr><th id="th-nutrient"></th><th id="th-per100"></th></tr></thead>
+      <tbody id="nutrition-body"></tbody>
+    </table></div>
+    <h3 id="market-title"></h3>
+    <p class="muted" id="market-sub"></p>
+    <div id="market-panel"></div>
+  </section>
+
+  <section class="card" id="varieties">
+    <h2 id="var-title"></h2>
+    <p class="muted" id="var-sub"></p>
+    <input type="search" id="var-search" class="search" autocomplete="off">
+    <div class="row" id="var-flesh-filters" role="group" aria-label="Flesh filter"></div>
+    <div class="row" id="var-origin-filters" role="group" aria-label="Origin filter"></div>
+    <div class="variety-grid" id="variety-grid"></div>
+    <p class="muted" id="var-nomatch" hidden></p>
+    <p class="muted small" id="var-note"></p>
+  </section>
+
+  <section class="card" id="checker">
+    <h2 id="check-title"></h2>
+    <p class="muted" id="check-sub"></p>
+    <div id="checker-checks"></div>
+    <div class="row">
+      <button id="check-btn" class="btn primary" type="button"></button>
+      <button id="check-reset" class="btn" type="button"></button>
+    </div>
+    <div id="check-result" class="result" hidden></div>
+  </section>
+
+  <section class="card" id="kitchen">
+    <h2 id="kit-title"></h2>
+    <p class="muted" id="kit-sub"></p>
+    <h3 id="calc-title"></h3>
+    <div class="row">
+      <label for="calc-count" id="calc-label"></label>
+      <input type="number" id="calc-count" min="1" max="24" value="4">
+    </div>
+    <p class="muted small" id="calc-assumption"></p>
+    <div class="calc-grid" id="calc-results"></div>
+    <p class="muted small" id="calc-serving-note"></p>
+    <h3 id="price-title"></h3>
+    <p class="muted" id="price-sub"></p>
+    <div class="price-form">
+      <div class="field"><label for="price-date" id="price-date-label"></label><input type="date" id="price-date"></div>
+      <div class="field"><label for="price-market" id="price-market-label"></label><input type="text" id="price-market" maxlength="60"></div>
+      <div class="field"><label for="price-kg" id="price-kg-label"></label><input type="number" id="price-kg" min="0.1" max="500" step="0.1"></div>
+      <div class="field"><label for="price-total" id="price-total-label"></label><input type="number" id="price-total" min="1" max="100000" step="0.01"></div>
+    </div>
+    <div class="row">
+      <button id="price-add" class="btn primary" type="button"></button>
+    </div>
+    <p class="warn" id="price-invalid" hidden></p>
+    <div class="table-wrap"><table id="price-table">
+      <thead><tr><th id="th-pdate"></th><th id="th-pmarket"></th><th id="th-pkg"></th><th id="th-ptotal"></th><th id="th-pperkg"></th><th id="th-pperpiece"></th><th></th></tr></thead>
+      <tbody id="price-body"></tbody>
+    </table></div>
+    <p class="muted" id="price-empty"></p>
+    <div class="price-summary" id="price-summary"></div>
+  </section>
+
+  <section class="card" id="recipes">
+    <h2 id="rec-title"></h2>
+    <p class="muted" id="rec-sub"></p>
+    <div class="row" id="rec-filters" role="group" aria-label="Time filter"></div>
+    <div class="row">
+      <label for="rec-servings" id="rec-servings-label"></label>
+      <select id="rec-servings">
+        <option value="2">2</option>
+        <option value="4" selected>4</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+      </select>
+    </div>
+    <div class="recipe-grid" id="recipe-grid"></div>
+    <p class="muted" id="rec-nomatch" hidden></p>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2 id="quiz-title"></h2>
+    <p class="muted" id="quiz-sub"></p>
+    <p class="muted"><span id="quiz-best-label"></span> <strong id="quiz-best">0 / 8</strong></p>
+    <div id="quiz-box">
+      <button id="quiz-start" class="btn primary" type="button"></button>
+      <div id="quiz-body" hidden>
+        <p class="quiz-q" id="quiz-q"></p>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <p class="quiz-fb" id="quiz-fb" hidden></p>
+        <button id="quiz-next" class="btn primary" type="button" hidden></button>
+      </div>
+      <div id="quiz-result" hidden>
+        <p><strong id="quiz-score-line"></strong></p>
+        <button id="quiz-restart" class="btn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="mypeyara">
+    <h2 id="my-title"></h2>
+    <p class="muted" id="my-sub"></p>
+    <h3 id="my-fav-var-title"></h3>
+    <div class="chips" id="my-fav-var"></div>
+    <h3 id="my-fav-rec-title"></h3>
+    <div class="chips" id="my-fav-rec"></div>
+    <p class="muted" id="my-empty-favs" hidden></p>
+    <h3 id="my-notes-title"></h3>
+    <div class="row">
+      <input type="text" id="my-note-input" class="note-input" maxlength="500">
+      <button id="my-note-add" class="btn primary" type="button"></button>
+    </div>
+    <div id="my-notes"></div>
+    <p class="muted" id="my-notes-empty"></p>
+    <h3 id="my-data-title"></h3>
+    <div class="row">
+      <button id="my-export" class="btn" type="button"></button>
+    </div>
+    <p class="muted small" id="my-exported" hidden></p>
+    <textarea id="my-export-box" class="export-box" rows="6" readonly hidden></textarea>
+    <div class="row">
+      <textarea id="my-import-box" class="export-box" rows="4"></textarea>
+    </div>
+    <div class="row">
+      <button id="my-import" class="btn" type="button"></button>
+    </div>
+    <p class="warn" id="my-import-bad" hidden></p>
+    <p class="good" id="my-import-ok" hidden></p>
+    <div class="row">
+      <input type="text" id="my-erase-input" class="erase-input" maxlength="10">
+      <button id="my-erase" class="btn danger" type="button"></button>
+    </div>
+    <p class="muted small" id="my-erase-label"></p>
+    <p class="good" id="my-erased" hidden></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="muted small" id="footer-note"></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
